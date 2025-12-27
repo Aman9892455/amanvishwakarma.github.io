@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aman Vishwakarma | Full Stack Web Developer</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <style>
+        :root {
+            --primary: #25D366;
+            --primary-dark: #128C7E;
+            --secondary: #667EEA;
+            --accent: #764ba2;
+            --dark: #111827;
+            --light: #ffffff;
+            --gray: #6b7280;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 10% 90%, rgba(37, 211, 102, 0.15) 0%, transparent 30%),
+                radial-gradient(circle at 90% 10%, rgba(102, 126, 234, 0.15) 0%, transparent 30%),
+                radial-gradient(circle at 50% 50%, rgba(118, 75, 162, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        /* Custom Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Navbar Customization */
+        .navbar-custom {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            .navbar-custom {
+                border-radius: 25px;
+                padding: 0.8rem 1.5rem;
+                margin-top: 15px;
+            }
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link {
+            color: var(--dark) !important;
+            font-weight: 600;
+            padding: 0.5rem 1.5rem !important;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            margin: 0 0.2rem;
+        }
+
+        .nav-link:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white !important;
+            transform: translateY(-2px);
+        }
+
+        .navbar-toggler {
+            border: none;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 0;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.97);
+            border-radius: 30px;
+            padding: 5rem 4rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .hero-card {
+                padding: 3rem 2rem;
+                border-radius: 20px;
+            }
+            
+            .hero-section {
+                padding: 4rem 0;
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 2.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-badge::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(45deg) translateX(-100%); }
+            100% { transform: rotate(45deg) translateX(100%); }
+        }
+
+        .typing-container {
+            height: 70px;
+            overflow: hidden;
+            margin: 2.5rem auto;
+            position: relative;
+        }
+
+        .typing-text {
+            font-size: 2rem;
+            font-weight: 600;
+            color: var(--dark);
+            font-family: 'Poppins', sans-serif;
+            animation: typing 8s infinite;
+        }
+
+        .typing-text div {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes typing {
+            0%, 20% { transform: translateY(0); }
+            25%, 45% { transform: translateY(-70px); }
+            50%, 70% { transform: translateY(-140px); }
+            75%, 95% { transform: translateY(-210px); }
+            100% { transform: translateY(0); }
+        }
+
+        /* Buttons */
+        .btn-custom-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-custom-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(37, 211, 102, 0.4);
+            color: white;
+        }
+
+        .btn-custom-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-custom-secondary:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Sections */
+        .section {
+            padding: 6rem 0;
+        }
+
+        .section-white {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-white::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+            border-radius: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 4rem 0;
+            }
+        }
+
+        /* Cards */
+        .feature-card {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem 2.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            height: 100%;
+            opacity: 0.05;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-card:hover .card-icon {
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .skill-card {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-icon {
+            font-size: 3.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Service Card */
+        .service-card {
+            background: white;
+            border-radius: 25px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Contact Info */
+        .contact-item {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 5rem 0 2rem;
+            border-radius: 30px 30px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary), var(--accent));
+        }
+
+        .footer-logo {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: -1px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+
+        .social-link:hover {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            transform: translateY(-5px);
+            color: white;
+        }
+
+        /* WhatsApp Float */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border: 3px solid white;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 45px rgba(37, 211, 102, 0.6);
+            color: white;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .typing-container {
+                height: 60px;
+            }
+            
+            .typing-text {
+                font-size: 1.5rem;
+            }
+            
+            .typing-text div {
+                height: 60px;
+            }
+            
+            .feature-card,
+            .skill-card,
+            .service-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .card-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                font-size: 1.8rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-badge {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.8rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .typing-text {
+                font-size: 1.2rem;
+            }
+            
+            .typing-container {
+                height: 40px;
+            }
+            
+            .typing-text div {
+                height: 40px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .footer-logo {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top navbar-custom">
+        <div class="container">
+            <a class="navbar-brand" href="#">AV</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="hero-card text-center">
+                        <div class="hero-badge">
+                            <i class="fas fa-code me-2"></i> Professional Web Developer
+                        </div>
+                        
+                        <h1 class="text-gradient mb-4">Aman Vishwakarma</h1>
+                        
+                        <div class="typing-container">
+                            <div class="typing-text">
+                                <div>Building Modern Web Experiences</div>
+                                <div>ReactJS & Full Stack Specialist</div>
+                                <div>Creating Scalable Solutions</div>
+                                <div>Transforming Ideas Into Reality</div>
+                            </div>
+                        </div>
+                        
+                        <p class="lead text-muted mb-5">
+                            I craft high-performance web applications with modern technologies, delivering exceptional user experiences that drive business growth and innovation.
+                        </p>
+                        
+                        <div class="d-flex flex-wrap justify-content-center gap-3">
+                            <!-- WhatsApp Button with YOUR NUMBER -->
+                            <a href="https://wa.me/918080187161?text=Hi%20Aman,%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." 
+                               class="btn btn-custom-primary" target="_blank">
+                                <i class="fab fa-whatsapp me-2"></i> Chat on WhatsApp
+                            </a>
+                            <a href="#services" class="btn btn-custom-secondary">
+                                <i class="fas fa-briefcase me-2"></i> View Services
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="section-white p-5">
+                        <div class="section-header">
+                            <h2 class="section-title">About Me</h2>
+                            <p class="lead text-muted">Passionate full-stack developer dedicated to creating innovative digital solutions that drive results and exceed expectations</p>
+                        </div>
+                        
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <div class="card-icon">
+                                        <i class="fas fa-laptop-code"></i>
+                                    </div>
+                                    <h3 class="h4 mb-3">My Journey</h3>
+                                    <p class="text-muted">
+                                        Started with curiosity and evolved into a passion for creating impactful digital solutions. Self-taught developer with extensive experience in building responsive, user-centric web applications.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <div class="card-icon">
+                                        <i class="fas fa-bullseye"></i>
+                                    </div>
+                                    <h3 class="h4 mb-3">My Mission</h3>
+                                    <p class="text-muted">
+                                        To create exceptional digital experiences that solve real business challenges while delivering measurable results and outstanding user satisfaction.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="feature-card">
+                                    <div class="card-icon">
+                                        <i class="fas fa-rocket"></i>
+                                    </div>
+                                    <h3 class="h4 mb-3">My Approach</h3>
+                                    <p class="text-muted">
+                                        Clean architecture, modern technologies, and user-centric design. Every project is an opportunity to create something remarkable and impactful.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">My Expertise</h2>
+                <p class="lead text-muted">Mastering modern technologies to build scalable, efficient, and innovative web solutions</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fab fa-react"></i>
+                        </div>
+                        <h3 class="h4 mb-3">ReactJS</h3>
+                        <p class="text-muted">
+                            Building dynamic, interactive user interfaces with modern React hooks, context API, and best practices for optimal performance.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fab fa-node-js"></i>
+                        </div>
+                        <h3 class="h4 mb-3">Node.js</h3>
+                        <p class="text-muted">
+                            Creating scalable backend systems, RESTful APIs, microservices, and server-side applications with Express.js and modern JavaScript.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3 class="h4 mb-3">Database Design</h3>
+                        <p class="text-muted">
+                            MongoDB, PostgreSQL, and efficient data architecture for optimal performance, scalability, and maintainability.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="h4 mb-3">Responsive Design</h3>
+                        <p class="text-muted">
+                            Crafting websites that work perfectly on all devices with modern CSS frameworks, Flexbox, Grid, and mobile-first approach.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="section-white p-5">
+                        <div class="section-header">
+                            <h2 class="section-title">My Services</h2>
+                            <p class="lead text-muted">End-to-end web development solutions designed to elevate your digital presence</p>
+                        </div>
+                        
+                        <div class="row g-4">
+                            <div class="col-md-4">
+                                <div class="service-card">
+                                    <div class="service-icon">
+                                        <i class="fas fa-hotel"></i>
+                                    </div>
+                                    <h3 class="h4 mb-3">Hotel Websites</h3>
+                                    <p class="text-muted">
+                                        Complete hotel management systems with real-time booking, payment integration, and comprehensive admin dashboards for efficient property management.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="service-card">
+                                    <div class="service-icon">
+                                        <i class="fas fa-store"></i>
+                                    </div>
+                                    <h3 class="h4 mb-3">E-commerce Stores</h3>
+                                    <p class="text-muted">
+                                        Full-featured online stores with secure payment gateways, inventory management, customer analytics, and seamless shopping experiences.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <div class="service-card">
+                                    <div class="service-icon">
+                                        <i class="fas fa-briefcase"></i>
+                                    </div>
+                                    <h3 class="h4 mb-3">Business Websites</h3>
+                                    <p class="text-muted">
+                                        Professional, conversion-optimized websites that effectively represent your brand, engage visitors, and drive business growth.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get In Touch</h2>
+                <p class="lead text-muted">Ready to transform your vision into a remarkable digital experience? Let's create something amazing together!</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="row g-4">
+                        <div class="col-md-4">
+                            <div class="contact-item text-center">
+                                <div class="contact-icon mx-auto mb-3">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <h3 class="h5 mb-2">Email</h3>
+                                <p class="text-muted mb-0">aman.verma.dev@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="contact-item text-center">
+                                <div class="contact-icon mx-auto mb-3">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <h3 class="h5 mb-2">Phone</h3>
+                                <!-- Your Phone Number Here -->
+                                <p class="text-muted mb-0">+91 80801 87161</p>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-4">
+                            <div class="contact-item text-center">
+                                <div class="contact-icon mx-auto mb-3">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <h3 class="h5 mb-2">Location</h3>
+                                <p class="text-muted mb-0">Mumbai, Maharashtra, India</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-5">
+                        <!-- WhatsApp Button with YOUR NUMBER -->
+                        <a href="https://wa.me/918080187161?text=Hi%20Aman,%20I'm%20interested%20in%20your%20web%20development%20services.%20Can%20we%20discuss%20my%20project?" 
+                           class="btn btn-custom-primary px-5 py-3" target="_blank">
+                            <i class="fab fa-whatsapp me-2"></i> Start a Conversation on WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="footer-logo">AV</div>
+                <p class="lead text-light mb-4">
+                    Crafting exceptional digital experiences that make a lasting impact. 
+                    Let's collaborate to build something extraordinary that drives your success.
+                </p>
+                
+                <div class="d-flex justify-content-center mb-4">
+                    <a href="https://github.com/aman-verma" class="social-link" target="_blank">
+                        <i class="fab fa-github"></i>
+                    </a>
+                    <a href="https://linkedin.com/in/aman-verma" class="social-link" target="_blank">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="https://twitter.com/aman_verma" class="social-link" target="_blank">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://instagram.com/aman.verma" class="social-link" target="_blank">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="text-center pt-4 border-top border-secondary">
+                <p class="text-light mb-0">&copy; 2024 Aman Vishwakarma. Crafted with passion and precision. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button with YOUR NUMBER -->
+    <a href="https://wa.me/918080187161?text=Hi%20Aman,%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." 
+       class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Your complete contact information
+        const userData = {
+            name: "Aman Vishwakarma",
+            email: "amanv1871@gmail.com",
+            phone: "+91 80801 87161",  // Your number with proper formatting
+            whatsapp: "918080187161",   // WhatsApp format without + sign
+            location: "Mumbai, Maharashtra, India",
+            github: "https://github.com/aman-verma",
+            linkedin: "https://linkedin.com/in/aman-verma",
+            twitter: "https://twitter.com/aman_verma",
+            instagram: "https://instagram.com/aman.verma"
+        };
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.1)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.08)';
+            }
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Close mobile navbar if open
+                    const navbarCollapse = document.querySelector('.navbar-collapse.show');
+                    if (navbarCollapse) {
+                        const navbarToggler = document.querySelector('.navbar-toggler');
+                        navbarToggler.click();
+                    }
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update all WhatsApp links with your number
+            const whatsappMessage = "Hi Aman, I visited your portfolio and would like to discuss a project.";
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+            const whatsappLinks = document.querySelectorAll('a[href*="wa.me"]');
+            
+            whatsappLinks.forEach(link => {
+                link.href = `https://wa.me/${userData.whatsapp}?text=${encodedMessage}`;
+            });
+
+            // Update social links
+            const socialLinks = document.querySelectorAll('.social-link');
+            socialLinks[0].href = userData.github;
+            socialLinks[1].href = userData.linkedin;
+            socialLinks[2].href = userData.twitter;
+            socialLinks[3].href = userData.instagram;
+
+            // Update contact details
+            document.querySelector('.contact-item:nth-child(2) .text-muted').textContent = userData.phone;
+        });
+
+        // Card animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.feature-card, .skill-card, .service-card, .contact-item').forEach(el => {
+            observer.observe(el);
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        });
+
+        // Add animation class
+        const style = document.createElement('style');
+        style.textContent = `
+            .animate-in {
+                opacity: 1 !important;
+                transform: translateY(0) !important;
+            }
+            
+            @keyframes fadeInUp {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
